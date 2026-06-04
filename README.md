@@ -1,5 +1,17 @@
 # My Drumming Collection
 
+[![License](https://img.shields.io/github/license/Hawkynt/Drums)](https://github.com/Hawkynt/Drums/blob/main/LICENSE)
+[![Language](https://img.shields.io/github/languages/top/Hawkynt/Drums?color=8957D5)](https://github.com/Hawkynt/Drums)
+
+![Last Commit](https://img.shields.io/github/last-commit/Hawkynt/Drums?branch=main)
+![Activity](https://img.shields.io/github/commit-activity/m/Hawkynt/Drums)
+
+[![Stars](https://img.shields.io/github/stars/Hawkynt/Drums?color=FFD700)](https://github.com/Hawkynt/Drums/stargazers)
+[![Forks](https://img.shields.io/github/forks/Hawkynt/Drums?color=008080)](https://github.com/Hawkynt/Drums/network/members)
+[![Issues](https://img.shields.io/github/issues/Hawkynt/Drums)](https://github.com/Hawkynt/Drums/issues)
+![Code Size](https://img.shields.io/github/languages/code-size/Hawkynt/Drums?color=4CAF50)
+![Repo Size](https://img.shields.io/github/repo-size/Hawkynt/Drums?color=FF9800)
+
 This repository is a personal collection of my drumming materials. It includes a variety of rudiments, song transcriptions, grooves and exercises that I've compiled over time.
 
 ## Contents
