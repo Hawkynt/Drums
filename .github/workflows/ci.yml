@@ -10,6 +10,12 @@ on:
 # Content repo: the shippable artifact is ABC notation. The real check
 # (minimum-viable CI) is rendering every score with abcm2ps — a file that
 # doesn't engrave is a broken score.
+
+# Force JavaScript-based actions to run on Node 24 instead of the deprecated
+# Node 20 ahead of the 2026-06-16 hard cutover.
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -25,7 +31,9 @@ jobs:
           count=0
           while IFS= read -r -d '' f; do
             count=$((count + 1))
-            if ! abcm2ps -q "$f" -O /dev/null 2>err.log || grep -qiE '(^|:)error' err.log; then
+            # NOTE: abcm2ps appends ".ps" to the output name, so "-O /dev/null"
+            # would try to write /dev/null.ps — use a scratch file instead.
+            if ! abcm2ps -q "$f" -O /tmp/engrave-check 2>err.log || grep -qiE '(^|:)error' err.log; then
               echo "::error file=$f::ABC validation failed"
               cat err.log
               status=1
