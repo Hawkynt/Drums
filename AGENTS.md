@@ -7,7 +7,7 @@ optional. The full house spec lives in the `Hawkynt/project-template` repo
 
 This is a **creative-content repo** (ABC-notation scores + practice material),
 so the software-specific parts of the house standard apply in spirit: the
-"build" is engraving the scores, the "tests" are `abcm2ps` runs in CI.
+"build" is engraving the scores, the "tests" are abcjs parses in CI (the same engine the ABCPlayer uses).
 
 ## Commits
 
@@ -27,8 +27,9 @@ so the software-specific parts of the house standard apply in spirit: the
 
 ## The loop (always, in this order)
 
-1. **Before committing**: every touched `.abc` must engrave cleanly —
-   `abcm2ps -q "<file>" -O /dev/null` (that's exactly what CI runs). Update
+1. **Before committing**: every touched `.abc` must parse cleanly —
+   `npm install --no-save abcjs && node .github/workflows/scripts/check-abc.mjs .`
+   (that's exactly what CI runs). Update
    the README when content is added/removed (the section lists link every
    score through the ABCPlayer).
 2. **Commit** (rules above) and **push**.

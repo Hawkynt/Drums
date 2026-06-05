@@ -8,8 +8,10 @@ on:
   workflow_call: {}
 
 # Content repo: the shippable artifact is ABC notation. The real check
-# (minimum-viable CI) is rendering every score with abcm2ps — a file that
-# doesn't engrave is a broken score.
+# (minimum-viable CI) is parsing every score with abcjs — the same engine the
+# ABCPlayer uses for playback, so "parses in CI" is exactly "plays on the web".
+# (abcm2ps was the wrong engine: these scores use the abcjs/abc2svg dialect —
+# %%MIDI drummap, !style=…! decorations — which it rejects.)
 
 # Force JavaScript-based actions to run on Node 24 instead of the deprecated
 # Node 20 ahead of the 2026-06-16 hard cutover.
@@ -22,31 +24,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install abcm2ps
-        run: sudo apt-get update && sudo apt-get install -y abcm2ps
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
 
-      - name: Engrave every ABC score
-        run: |
-          status=0
-          count=0
-          while IFS= read -r -d '' f; do
-            count=$((count + 1))
-            # NOTE: abcm2ps appends ".ps" to the output name, so "-O /dev/null"
-            # would try to write /dev/null.ps — use a scratch file instead.
-            if ! abcm2ps -q "$f" -O /tmp/engrave-check 2>err.log || grep -qiE '(^|:)error' err.log; then
-              echo "::error file=$f::ABC validation failed"
-              cat err.log
-              status=1
-            else
-              echo "OK: $f"
-            fi
-          done < <(find . -name '*.abc' -print0)
-          if [ "$count" -eq 0 ]; then
-            echo "::error::no .abc files found — nothing was checked"
-            exit 1
-          fi
-          echo "$count score(s) engraved."
-          exit $status
+      - name: Install abcjs
+        run: npm install --no-save abcjs
+
+      - name: Parse every ABC score (playback-engine fidelity)
+        run: node .github/workflows/scripts/check-abc.mjs .
 
       # Advisory: dead links/lint in the README never block content fixes.
       - name: Lint markdown
