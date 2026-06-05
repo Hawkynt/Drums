@@ -1,8 +1,9 @@
-# My Drumming Collection
+# Drums
 
 [![License](https://img.shields.io/github/license/Hawkynt/Drums)](https://github.com/Hawkynt/Drums/blob/main/LICENSE)
 [![Language](https://img.shields.io/github/languages/top/Hawkynt/Drums?color=8957D5)](https://github.com/Hawkynt/Drums)
 
+[![CI](https://github.com/Hawkynt/Drums/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Hawkynt/Drums/actions/workflows/ci.yml)
 ![Last Commit](https://img.shields.io/github/last-commit/Hawkynt/Drums?branch=main)
 ![Activity](https://img.shields.io/github/commit-activity/m/Hawkynt/Drums)
 
@@ -12,7 +13,7 @@
 ![Code Size](https://img.shields.io/github/languages/code-size/Hawkynt/Drums?color=4CAF50)
 ![Repo Size](https://img.shields.io/github/repo-size/Hawkynt/Drums?color=FF9800)
 
-This repository is a personal collection of my drumming materials. It includes a variety of rudiments, song transcriptions, grooves and exercises that I've compiled over time.
+> A personal collection of drumming materials — rudiments, song transcriptions and exercises in ABC notation, playable right in the browser — for anyone building technique who wants ready-made, practice-oriented scores.
 
 ## Contents
 
@@ -86,10 +87,6 @@ Here are some rudiments I practice. I find them essential for developing techniq
 
 * [More Rudiments](Rudiments/)
 
-## Grooves
-
-- [More Grooves](Grooves/)
-
 ## Song Transcriptions
 
 These are some of the songs I've transcribed. I find it helps to understand and internalize different drumming styles. They make no claim to completeness, correctness or truth to original. They are just the way I like to play them.
@@ -154,3 +151,14 @@ Feel free to explore and use these materials for your practice.
 If you have any ideas on how to improve or what to add, just contact me.
 
 Happy drumming!
+
+## ❤️ Support
+
+If this project saves you time or money, consider supporting its development:
+
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub-Sponsor-EA4AAA?logo=githubsponsors)](https://github.com/sponsors/Hawkynt)
+[![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal)](https://www.paypal.me/hawkynt)
+
+## 📜 License
+
+Licensed under CC BY-NC-SA 4.0 — see [LICENSE](LICENSE).
