@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_call: {}
+
+# Content repo: the shippable artifact is ABC notation. The real check
+# (minimum-viable CI) is rendering every score with abcm2ps — a file that
+# doesn't engrave is a broken score.
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install abcm2ps
+        run: sudo apt-get update && sudo apt-get install -y abcm2ps
+
+      - name: Engrave every ABC score
+        run: |
+          status=0
+          count=0
+          while IFS= read -r -d '' f; do
+            count=$((count + 1))
+            if ! abcm2ps -q "$f" -O /dev/null 2>err.log || grep -qiE '(^|:)error' err.log; then
+              echo "::error file=$f::ABC validation failed"
+              cat err.log
+              status=1
+            else
+              echo "OK: $f"
+            fi
+          done < <(find . -name '*.abc' -print0)
+          if [ "$count" -eq 0 ]; then
+            echo "::error::no .abc files found — nothing was checked"
+            exit 1
+          fi
+          echo "$count score(s) engraved."
+          exit $status
+
+      # Advisory: dead links/lint in the README never block content fixes.
+      - name: Lint markdown
+        continue-on-error: true
+        run: npx --yes markdownlint-cli2 "**/*.md"
