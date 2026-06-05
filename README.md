@@ -1,7 +1,7 @@
 # Drums
 
-[![License](https://img.shields.io/github/license/Hawkynt/Drums)](https://github.com/Hawkynt/Drums/blob/main/LICENSE)
-[![Language](https://img.shields.io/github/languages/top/Hawkynt/Drums?color=8957D5)](https://github.com/Hawkynt/Drums)
+[![License](https://img.shields.io/badge/License-CC--BY--NC--SA--4.0-blue)](https://github.com/Hawkynt/Drums/blob/main/LICENSE)
+[![Language](https://img.shields.io/badge/Language-ABC_Notation-8957D5)](https://github.com/Hawkynt/Drums)
 
 [![CI](https://github.com/Hawkynt/Drums/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Hawkynt/Drums/actions/workflows/ci.yml)
 ![Last Commit](https://img.shields.io/github/last-commit/Hawkynt/Drums?branch=main)
