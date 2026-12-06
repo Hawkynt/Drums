@@ -32,9 +32,12 @@ so the software-specific parts of the house standard apply in spirit: the
    (that's exactly what CI runs). Update
    the README when content is added/removed (the section lists link every
    score through the ABCPlayer).
-2. **Commit** (rules above) and **push**.
+2. **Commit** (rules above), **push** to a working branch and open a pull request to `main`.
 3. **Wait for CI** and fix until green. A pushed change isn't done while the
    workflow it triggered is red.
+   The pull request merges through the **merge train** once its gate run is green — the
+   owner's pull requests automatically, anybody else's after the owner comments `/merge`.
+   Never push to `main`, never merge by hand.
 
 ## Content conventions
 
