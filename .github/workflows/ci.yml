@@ -2,10 +2,11 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches-ignore: [main, merge-train]
   pull_request:
     branches: [main]
   workflow_call: {}
+  workflow_dispatch: {}
 
 # Content repo: the shippable artifact is ABC notation. The real check
 # (minimum-viable CI) is parsing every score with abcjs — the same engine the
